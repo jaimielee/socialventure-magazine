@@ -1,9 +1,11 @@
 {
   "name": "socialventure-magazine",
-  "main": "src/hanam-gate.mjs",
+  "main": "src/content-update-worker.mjs",
   "compatibility_date": "2026-09-07",
   "upload_source_maps": true,
-  "build": { "command": "node scripts/build-design-module.mjs" },
+  "build": {
+    "command": "sh scripts/local-maintenance.sh build && node scripts/build-content-overlay.mjs"
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

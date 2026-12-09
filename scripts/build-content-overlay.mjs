@@ -1,0 +1,12 @@
+import fs from 'node:fs/promises';
+const root=new URL('../',import.meta.url);const read=p=>fs.readFile(new URL(p,root),'utf8');
+const path='/collections/sns-reference-library';
+const built=await read('dist'+path+'/index.html');
+const main=built.match(/<main\b[\s\S]*?<\/main>/)?.[0];if(!main)throw Error('Missing built article');
+const shell=await read('src/preserved/collections-shell-20261209.html');
+const title='SNS 레퍼런스 모음';const description='AI·자동화, 디자인·콘텐츠, 영상·음악과 작업 도구까지. 참고 링크 18개를 주제별로 정리했습니다.';
+const style='<style>.ref-page>header h1{font-size:clamp(32px,6vw,56px);line-height:1.2;letter-spacing:-.03em}.ref-page>header{margin-bottom:32px}.ref-page{padding-top:40px;padding-bottom:48px}.ref-page>header>p{word-break:keep-all}.ref-page .prose-magazine{max-width:none}</style>';
+const html=shell.replace(/<title>[\s\S]*?<\/title>/,'<title>'+title+'</title>').replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+description+'">').replace(/<main\b[\s\S]*?<\/main>/,main.replace('<main class="','<main class="ref-page ')).replace('</head>',style+'</head>');
+const list=await read('dist/collections/index.html');const card=list.match(new RegExp('<a\\b[^>]*href="'+path+'"[\\s\\S]*?</a>'))?.[0];if(!card)throw Error('Missing collection card');
+const item={title,description,category:'콘텐츠 제작',tags:['SNS','레퍼런스','AI','디자인','영상','모션','Super Pad','itssle','제미씨'],type:'실전 팁',url:path};
+await fs.writeFile(new URL('src/generated/content-overlay.mjs',root),'// Generated from the article build and current production shell.\n'+Object.entries({path,html,card,item}).map(([k,v])=>'export const '+k+'='+JSON.stringify(v)+';').join('\n')+'\n');

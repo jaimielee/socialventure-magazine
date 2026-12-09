@@ -1,0 +1,163 @@
+[
+  {
+    "id": "ai",
+    "title": "AI·자동화",
+    "description": "자동화와 AI를 어떤 문제와 연결해 설명하는지 살펴볼 자료입니다.",
+    "items": [
+      {
+        "title": "에브리 ai",
+        "platform": "Instagram",
+        "url": "https://www.instagram.com/p/DfB4sKmFUfs/?img_index=6",
+        "description": "자동화·AI 에이전트·비즈니스",
+        "verified": false
+      },
+      {
+        "title": "바이브트렌드",
+        "platform": "Instagram",
+        "url": "https://www.instagram.com/reel/DeBaO_YgmdK/",
+        "description": "AI 뉴스·바이브코딩",
+        "verified": false
+      },
+      {
+        "title": "게으른 빌더",
+        "platform": "Instagram",
+        "url": "https://www.instagram.com/reel/DdlhoNEPwCC/",
+        "description": "AI·에이전트·자동화",
+        "verified": false
+      },
+      {
+        "title": "에알남 @aialnam",
+        "platform": "Threads",
+        "url": "https://www.threads.com/share/BAVXJIqnFt/",
+        "description": "AI를 알려주는 남자",
+        "verified": false
+      },
+      {
+        "title": "AI 크리에이터",
+        "platform": "Instagram",
+        "url": "https://www.instagram.com/p/DfgvkN-FL8R/?img_index=8",
+        "description": "저장한 이름: AI 크리에이터",
+        "verified": false
+      }
+    ]
+  },
+  {
+    "id": "design",
+    "title": "디자인·콘텐츠",
+    "description": "첫 장의 구성, 짧은 설명, 제작 과정의 보여주는 방식을 참고할 자료입니다.",
+    "items": [
+      {
+        "title": "meetingroom",
+        "platform": "Instagram",
+        "url": "https://www.instagram.com/p/DfE1lEunT98/?img_index=2",
+        "description": "저장한 계정명: meetingroom",
+        "verified": false
+      },
+      {
+        "title": "디자이너 취업·포폴 코칭",
+        "platform": "Instagram",
+        "url": "https://www.instagram.com/reel/De9dmTRyqle/",
+        "description": "저장한 이름: 디자이너 취업, 포폴 코칭",
+        "verified": false
+      },
+      {
+        "title": "CHERRY",
+        "platform": "Instagram",
+        "url": "https://www.instagram.com/p/De6jScpGQfz/?img_index=4",
+        "description": "저장한 계정명: CHERRY",
+        "verified": false
+      },
+      {
+        "title": "타블잇",
+        "platform": "Instagram",
+        "url": "https://www.instagram.com/reel/DfcX8kvuOy4/",
+        "description": "저장한 계정명: 타블잇",
+        "verified": false
+      },
+      {
+        "title": "Nina DIY",
+        "platform": "Instagram",
+        "url": "https://www.instagram.com/reel/Dd84xcKJQuV/",
+        "description": "DIY 크리에이터",
+        "verified": false
+      }
+    ]
+  },
+  {
+    "id": "video",
+    "title": "영상·음악",
+    "description": "영상의 분위기, 메시지 전달과 소리의 쓰임을 살펴볼 자료입니다.",
+    "items": [
+      {
+        "title": "여정 — 원곡 한나형",
+        "platform": "YouTube Music",
+        "url": "https://music.youtube.com/watch?v=XcvXLYs_nJ4",
+        "description": "저장한 제목: [찬양] 여정｜원곡: 한나형｜복음성가",
+        "verified": false
+      },
+      {
+        "title": "SK telecom",
+        "platform": "YouTube",
+        "url": "https://youtube.com/watch?v=tNUiNu5CMN4",
+        "description": "저장한 이름: SK telecom",
+        "verified": false
+      }
+    ]
+  },
+  {
+    "id": "tools",
+    "title": "작업 도구",
+    "description": "실제 제작과 작업 환경에 연결해 시험해볼 도구입니다. 설명은 공식 페이지에서 확인했습니다.",
+    "items": [
+      {
+        "title": "Super Pad",
+        "platform": "공식 사이트",
+        "url": "https://lucamotive.com/kr/products/super-pad/",
+        "description": "Premiere Pro에서 모션 곡선과 반복 동작을 패널로 적용하는 도구. 등장·퇴장, 정렬, 세로 영상 가이드 등을 제공합니다.",
+        "verified": true
+      },
+      {
+        "title": "oneshotprompts",
+        "platform": "공식 사이트",
+        "url": "https://oneshotprompts.com/",
+        "description": "장면·단계·기법을 바탕으로 모션 디자인 프롬프트를 작성하고 탐색하는 사이트입니다.",
+        "verified": true
+      },
+      {
+        "title": "원격 데스크톱: itssle Link",
+        "platform": "App Store",
+        "url": "https://apps.apple.com/kr/app/%EC%9B%90%EA%B2%A9-%EB%8D%B0%EC%8A%A4%ED%81%AC%ED%86%B1-itssle-link/id6800326263",
+        "description": "iPhone·iPad·Mac에서 Mac에 연결하는 원격 작업 도구. 외부 접속에는 사전 페어링과 Tailscale 설정이 필요합니다.",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "id": "other",
+    "title": "기타 참고",
+    "description": "주제와 저장 이유를 다시 확인하면서 활용 방향을 정할 자료입니다.",
+    "items": [
+      {
+        "title": "Sso @ssovival",
+        "platform": "Threads",
+        "url": "https://www.threads.com/share/_pPcyhk3C",
+        "description": "저장한 계정명: Sso",
+        "verified": false
+      },
+      {
+        "title": "건강정보",
+        "platform": "Instagram",
+        "url": "https://www.instagram.com/reel/DfBsrJ-B7Wr/",
+        "description": "저장한 이름: 건강정보",
+        "verified": false
+      },
+      {
+        "title": "제목 미정 — 저장한 게시물",
+        "platform": "Instagram",
+        "url": "https://www.instagram.com/p/DewHqtnEcw3/?img_index=5",
+        "description": "제목 없이 저장한 링크. 게시물 내용과 저장 이유를 다시 확인합니다.",
+        "verified": false
+      }
+    ]
+  }
+]

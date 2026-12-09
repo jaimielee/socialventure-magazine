@@ -1,4 +1,17 @@
-# Maintenance state — 2026-11-10
+# Current maintenance state — 2026-12-09
+
+The active site was replaced by a later manual upload on 2026-11-17 (version 2447e6d8-44cd-460e-87a7-3fa438f1180b). That version has the earlier site theme and HANAM login gate. The historical November 10 notes below describe that earlier release, not the current production state.
+
+The December 9 SNS reference update is deliberately scoped to one article plus the collections listing and search index. `src/content-update-worker.mjs` delegates all other requests to the exact active Worker preserved in `src/preserved/worker-20261117.mjs`. It does not resolve the earlier design/authentication drift. Do not replace unrelated live behavior during a content update.
+
+- Article content: `src/content/collections/sns-reference-library.mdx`, `src/components/ReferenceLibrary.astro`, and `src/data/sns-references.json` (18 links).
+- Build the site, then run `node scripts/build-content-overlay.mjs` to regenerate the committed content module using the preserved production shell.
+- Deploy the Worker modules with `keep_assets:true`, preserving existing bindings and runtime. Check that the latest uploaded assets belong to the intended active baseline first. Do not use a full assets replacement: the current source build has an older theme than the live asset inventory.
+- Preview and verify the new page at desktop/mobile sizes, the listing card, search JSON, and unchanged existing page responses before deploying.
+- SNS descriptions are saved-title classification and suggested uses; inaccessible post content has not been summarized as verified.
+
+## Historical maintenance state — 2026-11-10
+
 
 Production Worker socialventure-magazine serves socialventure.kr/* and www.socialventure.kr/*.
 The owner explicitly requested removing HANAM business-number login and authorized deployment.
