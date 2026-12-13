@@ -1,3 +1,20 @@
+# Current maintenance state — 2026-12-14
+
+Released version: `42999354-e40c-405f-a007-9535555e6c3f`. Previous immutable baseline: `16fa9f60-904b-44df-821f-5139990cb7df`.
+
+The active baseline at the start of this work was manual static version `16fa9f60-904b-44df-821f-5139990cb7df`, deployed December 14 KST. It had no Worker or bindings and replaced the December 9 reference overlay. Its HANAM path returned 404.
+
+- `src/home-worker.mjs` is now the entry point. It serves the mobile-first home/archive and embedded versioned hub assets. Index routes redirect to the unified archive; individual published URLs remain available. `/together`, `/contact`, `/about` lead to the homepage contact section.
+- Existing static content and tools are fetched from immutable snapshot `https://16fa9f60-socialventure-magazine.b095226.workers.dev`; missing historic content falls back to `https://7caac0ef-socialventure-magazine.b095226.workers.dev`. Preserve BOTH versions and their enabled version URLs. Do not delete either snapshot or turn off previews. No visitor cookies or authorization headers are forwarded. Same-site redirects are rewritten to the current origin.
+- Runtime requires `global_fetch_strictly_public`. No ASSETS binding or asset-router attachment: `keep_assets:true` inherited the snapshot's serve-directly mode and bypassed the new homepage. The new release references retained immutable assets rather than uploading/replacing them. No prior versions were deleted.
+- SNS reference page restored from the committed content overlay. Archive index contains every 62-entry baseline search item plus that collection (63). Refresh `src/data/archive-index.json` when adding/changing published content.
+- Sources: `src/hub/render.mjs`, `public/hub/hub-20261214.css` and `.js`; `node scripts/build-hub.mjs` regenerates `src/generated/hub.mjs`. Astro index/archive use the same renderer. Existing original character PNGs remain unchanged.
+- Build: `sh scripts/local-maintenance.sh build`, then `node scripts/build-content-overlay.mjs` and `node scripts/build-hub.mjs`. Wrangler is configured for the Worker only; do not restore a full `assets.directory` upload until inventory is reconciled.
+- Verify home/archive at 320–1440px, controls, search/filter/reset, keyboard, pause/reduced motion, every archive URL, and byte-identical estimate HTML and current CSS/font. HANAM should now return 200 via the historic fallback.
+- User-provided `/Users/jamie/Desktop/Plugin-Guide.html` guides outcome-first copy. Its prices, product candidates and goals are illustrative, not approved commercial offers.
+
+## Historical state recorded December 9
+
 # Current maintenance state — 2026-12-09
 
 The active site was replaced by a later manual upload on 2026-11-17 (version 2447e6d8-44cd-460e-87a7-3fa438f1180b). That version has the earlier site theme and HANAM login gate. The historical November 10 notes below describe that earlier release, not the current production state.

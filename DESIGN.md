@@ -1,18 +1,57 @@
-# Socialventure design maintenance
+---
+name: Jemissi action hub
+description: Mobile-first tools, resources and collaboration
+colors:
+  ink: "#202b2a"
+  muted: "#65706d"
+  primary: "#205943"
+  surface: "#ffffff"
+  light: "#edf3ef"
+  line: "#dce2de"
+typography:
+  body:
+    fontFamily: "JemissiSans, Pretendard Variable, Apple SD Gothic Neo, sans-serif"
+    fontSize: "16px"
+    lineHeight: 1.6
+  display:
+    fontFamily: "JemissiSans, Pretendard Variable, sans-serif"
+    fontWeight: 740
+    letterSpacing: "-0.035em"
+rounded:
+  surface: "16px"
+  button: "9px"
+spacing:
+  mobile-edge: "20px"
+  grid-gap: "20px"
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.surface}"
+    rounded: "{rounded.button}"
+    padding: "12px 20px"
+---
+# Socialventure design
 
-This is a Korean editorial archive with linked working tools, not a campaign landing page.
-Preserve its Pretendard font, blue identity, published text, contact address and all content URLs.
+## Overview
+The December 14 owner brief replaces the homepage's editorial archive with a short action hub: 만든 것, 같이 쓰는 것, 같이 만들기. Long content lives in a unified archive. See PRODUCT.md and DESIGN-home.md. Previous theme documentation is preserved in DESIGN-20261110-historical.md for older reading/tool pages only.
 
-- Read: homepage, collections, insights and articles. Neutral paper, strong navy text, restrained blue links, readable Korean line height, clear heading hierarchy.
-- Operate: HANAM and quotation editor. Stable placement, 44px controls, explicit feedback, no decorative task animations. Keep all browser storage keys and document print styles.
-- Interaction: one short homepage entrance; hover transforms only on fine pointers; reduced-motion disables movement. Modal focus stays within the dialog and returns to the opener. Clipboard success only after a successful write.
+## Colors
+White reading surface, dark green primary action and collaboration region. Neutral toned surfaces separate two usable tools without dense borders or gradients. Swatches are functional color reference content, not theme accents.
 
-Source of truth: public/design/site-20261110-brand.css and .js (see DESIGN-character.md). `node scripts/build-design-module.mjs` generates src/generated/site-design.mjs for the Worker. The local build includes the same files. Do not edit generated output alone.
+## Typography
+Self-hosted existing Pretendard Variable. Korean headings use keep-all and restrained tracking. Hero is 60px maximum desktop and 27–36px mobile. Section headings 29px/25px; resource titles 18px/16px. No uppercase status badges or category kickers on the homepage.
 
-The production Worker serves the two design paths and injects them into existing HTML using HTMLRewriter. It preserves all current static assets and excludes the CMS admin page. Source content and HANAM runtime scripts are not replaced. The homepage card heading level changes from h2 to h3. Local Astro and Worker-rendered pages share the same theme.
+## Layout
+1040px desktop content width, 20px phone edges (16px below 359px). Hero pairs benefit-led copy with the approved character. Tools form two columns, then stack below 760px. Three resource rows and a single contact region complete the short page. Mobile dock stays accessible with safe-area padding and focus scroll clearance. Archive contains a search field, four filters, short rows and explicit empty-state reset.
 
-Release with keep_assets:true and inherited bindings. Do not run a full asset replacement until every remote asset is inventoried. Compare preview against production before deployment, excluding only the declared theme injection, homepage heading levels and Cloudflare analytics. Automatic Cloudflare builds remain disabled.
+## Elevation & Depth
+Tool surfaces are flat. Only the small quotation document preview has a soft shadow; no tilt. No decorative blur, gradients or scroll effects.
 
-Taste's full-screen sections, photos in every card, sales CTA and motion showcase requirements do not fit this reading/working scope. Retain a compact archive and report those checker findings without presenting them as passing. No waivers or checker edits.
+## Shapes
+16px tool/contact surfaces, 9px primary buttons, 8px filters. Minimum 44px control targets. Fixed navigation is opaque white.
 
-Cloudflare keep_assets was verified to inherit the most recent upload, not necessarily the active production version. The current known content matches production apart from generated stylesheet names and the declared design changes. For otherwise missing files, the Worker falls back to the immutable original version 7caac0ef (no credentials forwarded). Preserve that version and its version URL until all original files have been inventoried and migrated. This fallback keeps unknown historical attachments reachable; it is not a claim that the local checkout contains them all. Give theme files new versioned names for future releases to avoid stale caches.
+## Components
+Hero character uses original jemissi-pen-v2.png and original eye-region overlay. Blink runs briefly at 12–22 second intervals; pauses on scroll, typing, offscreen, hidden page, reduced motion or explicit pause. Copy actions report success only after clipboard success. Archive filters preserve query/type in the URL. Contact opens the existing email address; it does not claim a form was submitted.
+
+## Do's and Don'ts
+Use visitor outcomes before brand descriptions, following the supplied Plugin-Guide.html. Do not publish the guide's illustrative prices, conversion figures or undeveloped services as facts. Original slogan remains in the footer. Preserve original character assets, published content URLs, source credits, tool logic and browser storage. Existing long-form pages receive the compact navigation, while operational tools retain their own layouts. Do not replace the live asset inventory with a stale local build.

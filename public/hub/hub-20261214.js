@@ -1,0 +1,24 @@
+(()=>{
+ const status=document.querySelector('#copy-status');
+ document.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{
+  const value=button.dataset.copy;try{await navigator.clipboard.writeText(value);if(status)status.textContent=value+' 복사했어요.';const label=button.querySelector('span');if(label){const prev=label.textContent;label.textContent='복사 완료';setTimeout(()=>label.textContent=prev,1500);}}catch{if(status)status.textContent='복사하지 못했어요. '+value+' 를 직접 복사해 주세요.';}
+ }));
+ const form=document.querySelector('.jh-search'),query=document.querySelector('#archive-query');
+ if(form&&query){const buttons=[...document.querySelectorAll('[data-filter]')],rows=[...document.querySelectorAll('.jh-archive-list li')],empty=document.querySelector('.jh-empty'),count=document.querySelector('#archive-count');let type='all';
+  const fromURL=()=>{const params=new URLSearchParams(location.search);query.value=params.get('q')||'';const t=params.get('type');type=buttons.some(b=>b.dataset.filter===t)?t:'all';};
+  function filter(update=true){const q=query.value.trim().normalize('NFKC').toLowerCase();let total=0;rows.forEach(row=>{const match=(type==='all'||row.dataset.kind===type)&&q.split(/\s+/).every(word=>row.dataset.search.normalize('NFKC').includes(word));row.hidden=!match;if(match)total++;});buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===type)));count.textContent=total+'개의 기록';empty.hidden=total>0;if(update){const u=new URL(location.href);if(q)u.searchParams.set('q',query.value.trim());else u.searchParams.delete('q');if(type!=='all')u.searchParams.set('type',type);else u.searchParams.delete('type');history.replaceState(null,'',u);}}
+  fromURL();filter(false);query.addEventListener('input',()=>filter());form.addEventListener('submit',e=>{e.preventDefault();filter();});buttons.forEach(b=>b.addEventListener('click',()=>{type=b.dataset.filter;filter();}));document.querySelector('[data-reset]')?.addEventListener('click',()=>{type='all';query.value='';filter();query.focus();});window.addEventListener('popstate',()=>{fromURL();filter(false);});
+ }
+ const dock=document.querySelector('.jh-dock');if(dock&&'IntersectionObserver'in window){new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){dock.querySelectorAll('a').forEach(a=>{if(a.hash==='#'+e.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}},{rootMargin:'-15% 0px -45% 0px',threshold:0}).observe(document.querySelector('#made'));const obs=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting)dock.querySelectorAll('a').forEach(a=>{if(a.hash==='#'+e.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});},{rootMargin:'-15% 0px -45% 0px',threshold:0});['use','together'].forEach(id=>obs.observe(document.getElementById(id)));}
+ const hero=document.querySelector('[data-jemissi="hero"]'),blinkLayer=hero?.querySelector('.sv-jemissi-blink'),toggle=document.querySelector('.jh-motion');
+ if(blinkLayer&&'IntersectionObserver'in window&&typeof Element.prototype.animate==='function'){
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)'),eyes=[...blinkLayer.querySelectorAll('.sv-jemissi-eye')];let visible=false,timer=null,epoch=0,animations=[],paused=false;
+ const allowed=()=>visible&&!document.hidden&&!reduced.matches&&!paused;
+ const stop=()=>{epoch++;clearTimeout(timer);animations.forEach(a=>a.cancel());animations=[];blinkLayer.setAttribute('hidden','');hero.dataset.jemissiMotion='paused';};
+ const schedule=()=>{stop();if(!allowed())return;hero.dataset.jemissiMotion='idle';timer=setTimeout(blink,12000+Math.random()*10000);};
+ function blink(){if(!allowed()){stop();return;}const current=epoch;hero.dataset.jemissiMotion='blinking';blinkLayer.removeAttribute('hidden');animations=eyes.map(eye=>eye.animate([{transform:'scaleY(1)',offset:0},{transform:'scaleY(.08)',offset:.38},{transform:'scaleY(.08)',offset:.48},{transform:'scaleY(1)',offset:1}],{duration:220,easing:'ease-in-out'}));Promise.all(animations.map(a=>a.finished.catch(()=>{}))).then(()=>{if(current===epoch)schedule();});}
+ new IntersectionObserver(entries=>{visible=entries[0].intersectionRatio>=.75;schedule();},{threshold:[0,.75]}).observe(hero);
+ toggle?.addEventListener('click',()=>{paused=!paused;toggle.setAttribute('aria-pressed',String(paused));toggle.setAttribute('aria-label',paused?'제미씨 눈 깜빡임 켜기':'제미씨 눈 깜빡임 멈추기');toggle.querySelector('span').textContent=paused?'움직임 켜기':'움직임 끄기';schedule();});
+ const preference=()=>{if(toggle)toggle.hidden=reduced.matches;schedule();};preference();reduced.addEventListener('change',preference);document.addEventListener('visibilitychange',schedule);window.addEventListener('scroll',schedule,{passive:true});document.addEventListener('keydown',schedule);window.addEventListener('pagehide',stop);window.addEventListener('pageshow',schedule);
+ }
+})();
