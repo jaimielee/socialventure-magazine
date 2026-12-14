@@ -1,10 +1,14 @@
 ---
-name: Jemissi action hub
-description: Mobile-first tools, resources and collaboration
+name: Plugin video services and Jemissi tools
+description: Mobile-first video services, storyboard and reusable tools
 colors:
   ink: "#202b2a"
   muted: "#65706d"
-  primary: "#205943"
+  primary: "#3059ec"
+  tools-primary: "#205943"
+  video-ink: "#161e31"
+  video-muted: "#58647a"
+  video-background: "#f6f7fa"
   surface: "#ffffff"
   light: "#edf3ef"
   line: "#dce2de"
@@ -33,6 +37,8 @@ components:
 # Socialventure design
 
 ## Overview
+The owner-supplied Plugin-Storyboard.html supersedes the homepage structure. Main video UI uses its blue service configurator, white surfaces and illustrated shot library. Prior green action hub remains at /tools; archive remains at /archive. See DESIGN-video.md for route-specific rules.
+
 The December 14 owner brief replaces the homepage's editorial archive with a short action hub: 만든 것, 같이 쓰는 것, 같이 만들기. Long content lives in a unified archive. See PRODUCT.md and DESIGN-home.md. Previous theme documentation is preserved in DESIGN-20261110-historical.md for older reading/tool pages only.
 
 ## Colors

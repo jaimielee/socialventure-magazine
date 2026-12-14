@@ -17,3 +17,7 @@ Original character PNG derivatives in public/character. Public search index capt
 - Keep the homepage brief and touch-friendly.
 - Put long-form material in the archive.
 - Do not erase content or working tools when simplifying navigation.
+
+## Video service update — owner-approved December 14
+The user supplied an interactive video-production configurator and shot-library/storyboard page, now the primary landing destination. Visitors may prepare footage themselves and request selected production services. Interview filming: 50,000 KRW for one hour, travel separate; integrated editing free with any selected service. Field filming, AI video and motion graphics priced after consultation. Owner confirmed these are real public terms.
+Corporate slogan: 비즈니스와 일상에 필요한 플러그인을 더해보세요. The name means a company people can use as easily as adding a needed software plug-in. No unimplemented checkout or server submission is claimed.

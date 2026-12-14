@@ -1,4 +1,5 @@
 ---
-import {renderHome} from '../hub/render.mjs';
+import body from '../video/body.html?raw';
+import {renderVideo} from '../video/render.mjs';
 ---
-<Fragment set:html={renderHome()} />
+<Fragment set:html={renderVideo(body)} />

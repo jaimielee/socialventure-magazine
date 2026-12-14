@@ -4,7 +4,7 @@
   "compatibility_date": "2026-09-07",
   "upload_source_maps": true,
   "build": {
-    "command": "sh scripts/local-maintenance.sh build && node scripts/build-content-overlay.mjs && node scripts/build-hub.mjs"
+    "command": "sh scripts/local-maintenance.sh build && node scripts/build-content-overlay.mjs && node scripts/build-hub.mjs && node scripts/build-video.mjs"
   },
   "compatibility_flags": [
     "global_fetch_strictly_public"

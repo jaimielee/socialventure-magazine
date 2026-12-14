@@ -1,10 +1,10 @@
-# Current maintenance state — 2026-12-14
+# Current maintenance state — 2026-12-14: video service integration
 
-Released version: `42999354-e40c-405f-a007-9535555e6c3f`. Previous immutable baseline: `16fa9f60-904b-44df-821f-5139990cb7df`.
+Video service release `4f8bdae0-1b19-43d1-9361-b058548ffeed` is deployed at 100%, superseding hub release `42999354-e40c-405f-a007-9535555e6c3f`. Check current Cloudflare version before each change.
 
 The active baseline at the start of this work was manual static version `16fa9f60-904b-44df-821f-5139990cb7df`, deployed December 14 KST. It had no Worker or bindings and replaced the December 9 reference overlay. Its HANAM path returned 404.
 
-- `src/home-worker.mjs` is now the entry point. It serves the mobile-first home/archive and embedded versioned hub assets. Index routes redirect to the unified archive; individual published URLs remain available. `/together`, `/contact`, `/about` lead to the homepage contact section.
+- `src/home-worker.mjs` is now the entry point. It serves the video service homepage, tools hub, archive and embedded versioned assets. Index routes redirect to the unified archive; individual published URLs remain available. `/together`, `/contact`, `/about` lead to the video service selection. `/tools` retains the prior working-tools hub.
 - Existing static content and tools are fetched from immutable snapshot `https://16fa9f60-socialventure-magazine.b095226.workers.dev`; missing historic content falls back to `https://7caac0ef-socialventure-magazine.b095226.workers.dev`. Preserve BOTH versions and their enabled version URLs. Do not delete either snapshot or turn off previews. No visitor cookies or authorization headers are forwarded. Same-site redirects are rewritten to the current origin.
 - Runtime requires `global_fetch_strictly_public`. No ASSETS binding or asset-router attachment: `keep_assets:true` inherited the snapshot's serve-directly mode and bypassed the new homepage. The new release references retained immutable assets rather than uploading/replacing them. No prior versions were deleted.
 - SNS reference page restored from the committed content overlay. Archive index contains every 62-entry baseline search item plus that collection (63). Refresh `src/data/archive-index.json` when adding/changing published content.
@@ -59,3 +59,15 @@ Previous direct-access deployment: 7caac0ef-1a63-44ca-b38c-5708563ffece, superse
 - Design checks preserve this editorial/work-tool layout rather than impose full-screen marketing sections.
 
 - Character name is 제미씨, not 재미씨. Read DESIGN-character.md. Preserve source credit alongside the character byline.
+
+
+## Video service UI — December 14
+- User supplied `/Users/jamie/Downloads/Plugin-Storyboard.html`. Its source was adapted into `src/video/body.html`, `src/video/render.mjs`, and `public/video/service-20261214.css` / `.js`. The user's original file is untouched.
+- Homepage defaults to service selection. `/#studio` opens 23 shot examples and the storyboard. Other hashes select interview, field, AI and motion services.
+- Owner explicitly approved actual public terms: interview 1 hour 50,000 KRW, travel charged separately; integrated editing free with any selected service. Other services/add-ons negotiated. Do not change these terms without direction.
+- Corporate slogan chosen by owner: 비즈니스와 일상에 필요한 플러그인을 더해보세요. Jemissi's original creator slogan remains in the tools/archive footer.
+- Real inquiry flow is a visitor-initiated mailto to jm_cd@naver.com, plus copy and text-file export. No server submission, payment or sent confirmation exists. Never label email-app opening as completed transmission. Request details remain in memory; storyboard persists locally under the original `plugin.jemissi.1` key. No visitor draft is embedded in public files.
+- Mobile fixes: visible storyboard panel, keyboard-accessible import button, explicit hidden state, safe-area dock clearance, trapped/inert cart sheet, non-distorted 16:9 sprite images, reduced motion. Request text and imported text escaped. JSON import limited to 1.5 MB / 200 cuts.
+- Sprite extracted from the user file and transcoded from 2,274,800-byte PNG to 252,788-byte WebP at original 1670×941 dimensions. It is AI-generated example imagery, disclosed in the UI, not real customer footage.
+- `node scripts/build-video.mjs` builds `src/generated/video.mjs` and dist assets; run after build-hub. Both Worker and Astro index use `renderVideo`.
+- Tests: 320,390,768,820,1024,1440 widths; six views; all 23 shots; edit/reorder/undo/clear; JSON save/load; 30-second example; PDF print state; playback stop; storyboard-to-inquiry; exact price/travel notes; escaped user input; mailto and clipboard; existing tools/archive URL preservation.

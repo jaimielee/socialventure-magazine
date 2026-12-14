@@ -1,3 +1,4 @@
+import {video,videoAssets} from './generated/video.mjs';
 import {home,archive,header,footer,assets} from './generated/hub.mjs';
 import {html as snsHTML,path as snsPath} from './generated/content-overlay.mjs';
 const snapshot='https://16fa9f60-socialventure-magazine.b095226.workers.dev';
@@ -15,12 +16,14 @@ const reply=(html,request)=>new Response(request.method==='HEAD'?null:html,{head
 export default {async fetch(request,env){
  const u=new URL(request.url),path=u.pathname.replace(/\/+$/,'')||'/';
  if(!['GET','HEAD'].includes(request.method))return new Response('Method not allowed',{status:405,headers:{Allow:'GET, HEAD'}});
- if(assets[u.pathname]){const a=assets[u.pathname];return new Response(request.method==='HEAD'?null:Uint8Array.from(atob(a.base64),c=>c.charCodeAt(0)),{headers:{'Content-Type':a.type,'Cache-Control':'public, max-age=3600','X-Content-Type-Options':'nosniff'}});}
- if(path==='/')return reply(home,request);
+ if(videoAssets[u.pathname]||assets[u.pathname]){const a=videoAssets[u.pathname]||assets[u.pathname];return new Response(request.method==='HEAD'?null:Uint8Array.from(atob(a.base64),c=>c.charCodeAt(0)),{headers:{'Content-Type':a.type,'Cache-Control':'public, max-age=3600','X-Content-Type-Options':'nosniff'}});}
+ if(path==='/')return reply(video,request);
+ if(path==='/video')return Response.redirect(new URL('/'+u.search+u.hash,u),302);
+ if(path==='/tools')return reply(home,request);
  if(path==='/archive')return reply(archive,request);
  const types={'/insights':'insight','/articles':'article','/collections':'resource'};
  if(types[path]||path==='/search'){const dest=new URL('/archive',u);if(types[path])dest.searchParams.set('type',types[path]);if(u.searchParams.get('q'))dest.searchParams.set('q',u.searchParams.get('q'));return Response.redirect(dest,302);}
- if(['/together','/contact','/about'].includes(path))return Response.redirect(new URL('/#together',u),302);
+ if(['/together','/contact','/about'].includes(path))return Response.redirect(new URL('/#all',u),302);
  let response=path===snsPath?reply(snsHTML,request):await preserved(request);
  // Preserve operational tools, admin, redirects and non-HTML assets byte for byte.
  if(!/^\/(collections|insights|articles)\/.+/.test(path)||response.status!==200||!response.headers.get('Content-Type')?.includes('text/html'))return response;
