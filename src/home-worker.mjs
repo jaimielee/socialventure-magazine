@@ -15,6 +15,9 @@ async function preserved(request){
 const reply=(html,request)=>new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'public, max-age=0, must-revalidate','X-Content-Type-Options':'nosniff'}});
 export default {async fetch(request,env){
  const u=new URL(request.url),path=u.pathname.replace(/\/+$/,'')||'/';
+ // Retired by owner: never revive HANAM through the historical fallback.
+ let decodedPath=path;try{decodedPath=decodeURIComponent(path);}catch{}
+ if(/^\/hanam(?:[/.]|$)/i.test(decodedPath)||/^\/_astro\/hanam[.]/i.test(decodedPath))return new Response(request.method==='HEAD'?null:'이 페이지는 종료되었습니다.',{status:410,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'}});
  if(!['GET','HEAD'].includes(request.method))return new Response('Method not allowed',{status:405,headers:{Allow:'GET, HEAD'}});
  if(videoAssets[u.pathname]||assets[u.pathname]){const a=videoAssets[u.pathname]||assets[u.pathname];return new Response(request.method==='HEAD'?null:Uint8Array.from(atob(a.base64),c=>c.charCodeAt(0)),{headers:{'Content-Type':a.type,'Cache-Control':'public, max-age=3600','X-Content-Type-Options':'nosniff'}});}
  if(path==='/')return reply(video,request);

@@ -1,3 +1,12 @@
+Current deployed release: `64704cb9-3961-4a93-8070-424bbeadf9c3` (HANAM retirement + duration-free shot selection).
+
+# Shot selection — 2026-12-14
+Owner requested removing assumed seconds from shot selection. Show 담기 and cut counts only, no duration field, inferred timeline, or duration in quote/PDF. Preview advances manually. Existing JSON duration fields remain only for backward compatibility, not as a production estimate.
+
+# HANAM retirement — 2026-12-14 (supersedes all preservation notes below)
+
+Owner confirmed a prior request from another PC: back up the HANAM board and delete its public page. `/hanam`, its aliases/subpaths and dedicated `_astro/hanam.*` assets must return 410 before any historical fallback. Never restore this board automatically. Public source files were removed after a verified private local ZIP backup at `../../outputs/hanam-backup-20261214.zip`. That backup includes current public assets and the November 10 local browser-record export; newer records stored only on another PC are not verified. Historical snapshots remain necessary for unrelated assets; they must not be used to revive the retired current-site route.
+
 # Current maintenance state — 2026-12-14: video service integration
 
 Video service release `4f8bdae0-1b19-43d1-9361-b058548ffeed` is deployed at 100%, superseding hub release `42999354-e40c-405f-a007-9535555e6c3f`. Check current Cloudflare version before each change.
