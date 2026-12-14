@@ -1,3 +1,9 @@
+Current deployed release: `0cc25d70-0bc9-4a92-9c1e-8a48dde7e42f` (unified video-first PLUGIN landing and digital service).
+
+# Integrated services — December 14
+Root is now the shared PLUGIN landing, video-first per user choice. `/video` serves the original video configurator/storyboard; `/digital` adapts the provided Plugin-Digital HTML and ZIP (seven services, guides, calculator, inquiry). Shared header is `src/portal/chrome.mjs`; shared assets and landing/digital modules are built by `scripts/build-portal.mjs`. Run that after build-hub and build-video. Legacy root video hashes redirect client-side to `/video` preserving the fragment; storyboard localStorage key unchanged. Do not redirect `/video` back to `/`.
+Digital inquiry uses the same visitor-initiated email app handoff, copy and TXT; no server submission or payment. Calculator values are explicitly example inputs, not measured outcomes. Three digital images come from the owner's anonymized ZIP images, converted to WebP without content edits. Original source bundle remains outside the public repository at `../digital-integration-20261214/Plugin-Digital/`. HANAM stays 410.
+
 Current deployed release: `6eb454ea-809b-4e35-81f2-756e3993c321` (PLUGIN header wordmark).
 
 Header branding is PLUGIN only, without the Jemissi icon or 영상 제작 · 플러그인 subtitle. Shared tools/archive/article headers use the same wordmark.
