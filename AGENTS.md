@@ -1,4 +1,6 @@
-Current deployed release: `64704cb9-3961-4a93-8070-424bbeadf9c3` (HANAM retirement + duration-free shot selection).
+Current deployed release: `6eb454ea-809b-4e35-81f2-756e3993c321` (PLUGIN header wordmark).
+
+Header branding is PLUGIN only, without the Jemissi icon or 영상 제작 · 플러그인 subtitle. Shared tools/archive/article headers use the same wordmark.
 
 # Shot selection — 2026-12-14
 Owner requested removing assumed seconds from shot selection. Show 담기 and cut counts only, no duration field, inferred timeline, or duration in quote/PDF. Preview advances manually. Existing JSON duration fields remain only for backward compatibility, not as a production estimate.
