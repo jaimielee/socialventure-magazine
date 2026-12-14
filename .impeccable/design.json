@@ -1,1 +1,128 @@
-{"schemaVersion":2,"breakpoints":{"mobile":"760px","small":"359px"},"motion":{"press":"160ms ease-out","hero":"500ms cubic-bezier(.16,1,.3,1)","blink":"220ms, 12–22s interval; pause and reduced-motion supported"},"rules":["Visitor outcome first; exact approved character","Compact one-page home; long-form material in archive","Preserve immutable snapshots and operational tools"],"shadows":{"document":"0 9px 28px #274c3520"}}
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T01:56:11.271342+00:00",
+  "title": "Design System: PLUGIN",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "primary"
+      },
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "primary-hover"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "ink"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "muted"
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "canvas"
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "surface"
+      },
+      "tint": {
+        "role": "neutral",
+        "displayName": "tint"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "line"
+      },
+      "control-line": {
+        "role": "neutral",
+        "displayName": "control-line"
+      },
+      "on-primary": {
+        "role": "neutral",
+        "displayName": "on-primary"
+      },
+      "on-primary-soft": {
+        "role": "neutral",
+        "displayName": "on-primary-soft"
+      },
+      "focus": {
+        "role": "neutral",
+        "displayName": "focus"
+      },
+      "success": {
+        "role": "semantic",
+        "displayName": "success"
+      },
+      "warning": {
+        "role": "semantic",
+        "displayName": "warning"
+      },
+      "error": {
+        "role": "semantic",
+        "displayName": "error"
+      }
+    },
+    "shadows": [
+      {
+        "name": "mobile-menu",
+        "value": "0 12px 20px #161e3110",
+        "purpose": "Shared mobile navigation disclosure."
+      }
+    ],
+    "motion": [
+      {
+        "name": "landing-arrow",
+        "value": "transform .2s ease-out",
+        "purpose": "Existing service-link arrow hover; disabled for reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "shared-mobile-header",
+        "value": "600px"
+      },
+      {
+        "name": "landing-stack",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Orange action with white text and a visible focus ring.",
+      "html": "<button class=\"plugin-example\">문의 내용 확인</button>",
+      "css": ".plugin-example{font:650 16px/1.55 var(--plugin-font,JemissiSans,sans-serif);background:var(--plugin-primary,#ce482b);color:var(--plugin-on-primary,#ffffff);border:1px solid var(--plugin-primary-hover,#aa371f);border-radius:var(--plugin-radius,12px);padding:14px 10px;min-height:44px;cursor:pointer}.plugin-example:hover{background:var(--plugin-primary-hover,#aa371f)}.plugin-example:focus-visible{outline:3px solid var(--plugin-focus,#aa371f);outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "오렌지 × 차콜 — 친근하고 선명하게",
+    "overview": "One shared PLUGIN palette across services, tools and insights. Preserve functional layouts and content colors.",
+    "keyCharacteristics": [
+      "Warm orange actions",
+      "Charcoal reading hierarchy",
+      "White surfaces and warm canvas",
+      "Mobile-first shared navigation"
+    ],
+    "rules": [
+      {
+        "name": "Readable orange",
+        "body": "Use primary-hover for small text on canvas; use white on primary fills.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Use shared CSS semantic tokens.",
+      "Preserve original imagery, reference swatches, print styles and working tools."
+    ],
+    "donts": [
+      "Do not revive old blue/green brand palettes or the retired HANAM route.",
+      "Do not claim an email-app handoff is a submitted inquiry."
+    ]
+  }
+}

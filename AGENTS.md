@@ -1,3 +1,10 @@
+Current production release: `0d56b997-cc0c-42fd-89db-b251a0b57def` — unified orange-charcoal system, Insights naming and compact mobile menu.
+
+# PLUGIN brand system — 2026-12-14
+Owner chose orange × charcoal: shared semantic tokens live in `public/portal/shared-20261214.css`, documented by DESIGN.md and .impeccable/design.json. Use these tokens for every future UI; do not introduce route-specific blue/green brand themes. 보관함 is now 인사이트; URL /archive and all existing record URLs remain unchanged. Main/video/digital/hub sources share the theme; legacy public HTML is wrapped with shared navigation and scoped `public/portal/legacy-20261214.css`. Administrative pages, non-HTML assets and stored data remain untouched. Quotation screen UI is themed but original print stylesheet is preserved. Images and color-reference swatches retain content colors. CSS query version orange1 invalidates prior cached themes.
+
+Mobile header: one 64px PLUGIN/search/menu row at <=600px. Native details disclosure lists all service links, with Escape/outside-click/navigation close handled by public/portal/menu-20261214.js. Shared stylesheet query version menu1 invalidates earlier cached two-row layout. Current release: `99cbc30e-61d1-4583-80bd-8ba4b03f53f4`.
+
 Current deployed release: `0cc25d70-0bc9-4a92-9c1e-8a48dde7e42f` (unified video-first PLUGIN landing and digital service).
 
 # Integrated services — December 14
